@@ -1,4 +1,4 @@
-// Smart Financial Account Management System - SHORT version
+// Smart Financial Account Management System
 // Files: accounts.txt (id hash balance failed lockedUntil name), transactions.txt (readable log)
 // The PIN is never saved. We save its SHA-256 hash (64 characters).
 
@@ -79,14 +79,14 @@ string readText(string message) {
 string readPin(string message) {                      // typed PIN is hidden
     cout << message << flush;
     string pin;
-#ifdef _WIN32
+#ifdef _WIN32 // Windows Platform 
     char c;
     while ((c = _getch()) != '\r') {
         if (c == '\b' && !pin.empty()) { pin.pop_back(); cout << "\b \b"; }
         else if (c >= '0' && c <= '9' && pin.size() < 8) { pin += c; cout << '*'; }
     }
     cout << "\n";
-#else
+#else //Linux or Mac Platform 
     termios old; tcgetattr(STDIN_FILENO, &old);
     termios hidden = old; hidden.c_lflag &= ~ECHO; tcsetattr(STDIN_FILENO, TCSANOW, &hidden);
     getline(cin, pin);
